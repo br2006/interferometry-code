@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{doi}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+% To paste into your report: copy from \subsection to the end of
+% the thebibliography environment (or move the references into
+% your own .bib file). Needs amsmath, siunitx and natbib.
+% ---------------------------------------------------------------
+
+\subsection{Quantifying the human effects of blue light}
+
+Besides enabling vision, light reaching the retina regulates the circadian clock, the night-time release of the hormone melatonin, and alertness. These ``non-visual'' responses are driven mainly by intrinsically photosensitive retinal ganglion cells (ipRGCs), which contain the photopigment melanopsin. Measurements of melatonin suppression by monochromatic light showed a spectral sensitivity peaking in the blue, which no rod or cone pigment could explain \citep{Brainard2001,Thapan2001}. Because melanopsin peaks near \SI{490}{\nano\metre}, while photopic vision peaks at \SI{555}{\nano\metre}, two sources of equal illuminance in lux can stimulate the circadian system very differently. Photopic units are therefore unsuitable for quantifying these effects \citep{Lucas2014}.
+
+The international standard CIE S 026 \citep{CIE2018} addresses this by defining a melanopic action spectrum, $s_{\mathrm{mel}}(\lambda)$, alongside the photopic luminous efficiency function $V(\lambda)$. For a spectral power distribution $I(\lambda)$, the melanopic efficacy of luminous radiation is
+\begin{equation}
+  \mathrm{ELR} = \frac{\int I(\lambda)\, s_{\mathrm{mel}}(\lambda)\,\mathrm{d}\lambda}
+                      { K_m \int I(\lambda)\, V(\lambda)\,\mathrm{d}\lambda},
+  \label{eq:elr}
+\end{equation}
+where $K_m = \SI{683}{\lumen\per\watt}$. The \emph{melanopic daylight efficacy ratio} (DER) normalises this to standard daylight (illuminant D65), for which $\mathrm{ELR}_{\mathrm{D65}} = \SI{1.3262}{\milli\watt\per\lumen}$:
+\begin{equation}
+  \mathrm{DER} = \frac{\mathrm{ELR}}{\mathrm{ELR}_{\mathrm{D65}}}.
+  \label{eq:der}
+\end{equation}
+DER is dimensionless and describes the spectrum alone: a value below 1 means the light stimulates melanopsin less per lux than daylight does. Because $S(\lambda)$ appears in both the numerator and the denominator of Eq.~\eqref{eq:elr}, any overall scale factor cancels. DER can therefore be found from a \emph{relative} spectral intensity measurement, provided its shape is correct.
+
+The \emph{melanopic equivalent daylight illuminance} (EDI) is the illuminance of D65 that would stimulate melanopsin equally. It is obtained by scaling the photopic illuminance at the eye, $E_v$:
+\begin{equation}
+  \mathrm{EDI} = \mathrm{DER} \times E_v .
+  \label{eq:edi}
+\end{equation}
+For a screen of known luminance $L$ and active area $A$, viewed on-axis from a distance $d$ much larger than the screen,
+\begin{equation}
+  E_v \approx \frac{L A}{d^{2}} .
+  \label{eq:ev}
+\end{equation}
+The two inputs used in this experiment, a relative emission spectrum and the screen's luminance, are therefore enough to determine the melanopic dose.
+
+Melanopic EDI predicts sleep onset latency, melatonin suppression and circadian timing under evening display use better than photopic illuminance does \citep{Schollhorn2023}. Experts recommend no more than \SI{10}{\lux} melanopic EDI in the three hours before sleep \citep{Brown2022}. Comparing DER and EDI with eye-saver mode on and off therefore gives a physiologically meaningful measure of how much the mode reduces the display's ``blue light''.
+
+\begin{thebibliography}{6}
+
+\bibitem[Brainard et~al.(2001)]{Brainard2001}
+G.~C. Brainard, J.~P. Hanifin, J.~M. Greeson, B.~Byrne, G.~Glickman, E.~Gerner and M.~D. Rollag.
+\newblock Action spectrum for melatonin regulation in humans: evidence for a novel circadian photoreceptor.
+\newblock \emph{Journal of Neuroscience}, 21(16):6405--6412, 2001.
+\newblock \doi{10.1523/JNEUROSCI.21-16-06405.2001}.
+
+\bibitem[Brown et~al.(2022)]{Brown2022}
+T.~M. Brown et~al.
+\newblock Recommendations for daytime, evening, and nighttime indoor light exposure to best support physiology, sleep, and wakefulness in healthy adults.
+\newblock \emph{PLoS Biology}, 20(3):e3001571, 2022.
+\newblock \doi{10.1371/journal.pbio.3001571}.
+
+\bibitem[CIE(2018)]{CIE2018}
+CIE.
+\newblock \emph{CIE S 026/E:2018 CIE System for Metrology of Optical Radiation for ipRGC-Influenced Responses to Light}.
+\newblock International Commission on Illumination, Vienna, 2018.
+\newblock \doi{10.25039/S026.2018}.
+
+\bibitem[Lucas et~al.(2014)]{Lucas2014}
+R.~J. Lucas et~al.
+\newblock Measuring and using light in the melanopsin age.
+\newblock \emph{Trends in Neurosciences}, 37(1):1--9, 2014.
+\newblock \doi{10.1016/j.tins.2013.10.004}.
+
+\bibitem[Sch{\"o}llhorn et~al.(2023)]{Schollhorn2023}
+I.~Sch{\"o}llhorn, O.~Stefani, R.~J. Lucas, M.~Spitschan, H.~C. Slawik and C.~Cajochen.
+\newblock Melanopic irradiance defines the impact of evening display light on sleep latency, melatonin and alertness.
+\newblock \emph{Communications Biology}, 6:228, 2023.
+\newblock \doi{10.1038/s42003-023-04598-4}.
+
+\bibitem[Thapan et~al.(2001)]{Thapan2001}
+K.~Thapan, J.~Arendt and D.~J. Skene.
+\newblock An action spectrum for melatonin suppression: evidence for a novel non-rod, non-cone photoreceptor system in humans.
+\newblock \emph{Journal of Physiology}, 535(1):261--267, 2001.
+\newblock \doi{10.1111/j.1469-7793.2001.t01-1-00261.x}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,18 @@
+# S_rel(lambda) [%], lambda in nm, order 13, RMS resid 0.161 %
+# Raw-nm coefficients, highest power first (np.polyval order).
+# NOTE: for high order prefer the scaled form below (better precision):
+#   x = (lambda - 750) / 350.699;  S = sum c_k x^k
+-1.421465917200e-30
+1.360461473393e-26
+-5.957180140790e-23
+1.579863277132e-19
+-2.830584856502e-16
+3.617255927970e-13
+-3.391315181213e-10
+2.361277473603e-07
+-1.220760810507e-04
+4.627502003002e-02
+-1.249955938458e+01
+2.278016780848e+03
+-2.510412844510e+05
+1.263348180559e+07

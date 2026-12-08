@@ -1,0 +1,9 @@
+# White LED calibration (white_led_make_calibration.py)
+# line 1: path difference per microstep (m), NEGATIVE scans, and standard error
+# line 2: the same for POSITIVE scans
+# line 3: polynomial M(lam), highest power first, in x = (lam_nm - 550) / 100
+# Use: x = M_POS * line 1 or 2 -> |FFT| -> divide by lam^2 -> multiply by M(lam)
+# M is valid only for 430-700 nm and normalised to M(550 nm) = 1
+3.776954e-11 1.9e-14
+3.850566e-11 9.8e-14
+4.07620126e-03 6.89326036e-02 -1.53761253e-01 -2.51421022e-01 9.98538038e-01
